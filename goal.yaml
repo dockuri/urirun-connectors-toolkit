@@ -1,0 +1,32 @@
+version: '1.0'
+governance:
+  delivery:
+    require_goal_a: true
+    default_mode: pull-request
+    allowed_modes:
+    - publish-only
+    - pull-request
+    remote: origin
+    base_branch: main
+    require_clean_governance: true
+project:
+  name: urirun-connectors-toolkit
+  type:
+  - python
+  description: Meta-package for the urirun connector authoring toolkit (delegates urirun_connectors_toolkit to urirun).
+versioning:
+  strategy: semver
+  files:
+  - VERSION
+  - pyproject.toml:version
+publishing:
+  enabled: true
+  registries:
+  - pypi
+  dry_run: false
+strategies:
+  python:
+    test: python -c "import urirun_connectors_toolkit"
+    build: python -m build
+    publish: twine upload --skip-existing dist/urirun_connectors_toolkit-{version}*
+    publish_enabled: true
